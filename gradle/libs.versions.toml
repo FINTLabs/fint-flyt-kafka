@@ -8,13 +8,13 @@ ktlint-gradle = "14.2.0"
 ktlint-cli = "1.8.0"
 binary-compatibility-validator = "0.18.2"
 ben-manes-versions = "0.67.0"
-lz4 = "1.13.0"
+lz4 = "1.15.0"
 snappy = "1.1.10.12"
 logback = "1.6.8"
 # compat-v7 only: the version in production and the platform it runs on (FINT-130).
 flyt-kafka-v7 = "7.4.1"
 spring-boot-v7 = "3.5.16"
-jackson-v7 = "2.22.4"
+jackson-v7 = "2.23.0"
 
 [libraries]
 spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
