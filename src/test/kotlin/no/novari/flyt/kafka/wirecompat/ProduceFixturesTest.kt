@@ -31,8 +31,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Produces every [WireCompatCases] case with this version of fint-flyt-kafka, and compares the record on Kafka with the
- * checked-in fixture in `wire-compat/fixtures/<VERSION>`. `compat-v7` checks that fint-flyt-kafka 7 can read the
- * fixtures.
+ * checked-in fixture in `wire-compat/fixtures/<VERSION>`.
  *
  * Write the fixtures with `./gradlew test -PwriteWireCompatFixtures`. Fixtures of an older version must not be
  * rewritten: they are what that version put on Kafka.
@@ -127,7 +126,7 @@ class ProduceFixturesTest(
 
     /**
      * The record must have the fixture's topic, key and exactly its headers. JSON is compared as a tree, so field order
-     * does not matter. A new header fails the test, so the fixture must be rewritten and `compat-v7` reads it too.
+     * does not matter. A new header fails the test, so the fixture must be rewritten.
      */
     private fun assertSemanticallyEqual(
         expected: FixtureRecord,

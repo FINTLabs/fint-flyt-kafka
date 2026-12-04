@@ -80,12 +80,11 @@ fun kafkaErrorHandler(errorEvents: InstanceErrorEventProducerService): CommonErr
 
 ## Wire compatibility tests
 
-While apps move from v7 to v8, both versions must read each other's records. `wire-compat/fixtures/<version>` holds the
-records each version produces, `ProduceFixturesTest` checks this version against its own (with exactly the same headers,
-so a new header needs new fixtures that `compat-v7` then reads), `NewReadsFixturesTest` reads all fixtures with this
-version, and the `compat-v7` subproject reads them with fint-flyt-kafka 7.4.1. Fixtures of a released version are never
-rewritten. Write the current version's fixtures with `./gradlew test -PwriteWireCompatFixtures`. Delete `wire-compat`
-and `compat-v7` when no app runs v7.
+Apps on v7 and v8 read each other's records. `wire-compat/fixtures/<version>` holds the records each version produces.
+`ProduceFixturesTest` checks this version against its own fixtures, with exactly the same headers, so any change on the
+wire fails it. `NewReadsFixturesTest` reads all fixtures with this version. Fixtures of a released version are never
+rewritten. Write the current version's fixtures with `./gradlew test -PwriteWireCompatFixtures`. A changed fixture is a
+change on the wire: v7 apps must still read it. Delete `wire-compat` when no app runs v7.
 
 ## Locked API
 
@@ -95,7 +94,6 @@ and apps may pull in a newer one. A change to the API fails `./gradlew check` un
 
 ## Dependencies
 
-All versions are in `gradle/libs.versions.toml`, also those `compat-v7` uses. Resolved versions are locked in the
-committed `gradle.lockfile`. After a manual dependency change, run `./gradlew dependencies --write-locks` and commit
-the lockfile. Dependabot updates it in its own PRs. `compat-v7` is not locked, because Dependabot only rewrites the root
-lockfile.
+All versions are in `gradle/libs.versions.toml`. Resolved versions are locked in the committed `gradle.lockfile`. After
+a manual dependency change, run `./gradlew dependencies --write-locks` and commit the lockfile. Dependabot updates it in
+its own PRs.
