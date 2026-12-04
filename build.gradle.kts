@@ -51,10 +51,6 @@ repositories {
     mavenLocal()
 }
 
-apiValidation {
-    ignoredProjects += "compat-v7"
-}
-
 dependencyLocking {
     lockAllConfigurations()
 }
@@ -84,7 +80,7 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
-// Wire compatibility tests (FINT-130): test cases shared with compat-v7, fixtures in wire-compat/fixtures.
+// Wire compatibility tests (FINT-130): test cases in wire-compat/cases, fixtures in wire-compat/fixtures.
 kotlin.sourceSets.named("test") {
     kotlin.srcDir("wire-compat/cases")
 }

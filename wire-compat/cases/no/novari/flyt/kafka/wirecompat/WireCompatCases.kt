@@ -12,9 +12,6 @@ import java.util.UUID
 /**
  * Test cases for the wire compatibility tests (FINT-130): one record per step in the life cycle of an instance in flyt.
  * See `fint-130-livssyklus-flyt.md` in the docs repo.
- *
- * Shared by the root project and `compat-v7`, so it only uses classes that exist with the same name in fint-flyt-kafka
- * 7 and in the version built on fint-kafka-starter.
  */
 object WireCompatCases {
     const val ORG_ID = "afk-no"
