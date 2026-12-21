@@ -8,7 +8,7 @@ ktlint-gradle = "15.0.1"
 ktlint-cli = "1.8.0"
 binary-compatibility-validator = "0.18.2"
 ben-manes-versions = "0.67.0"
-logback = "1.6.8"
+logback = "1.6.10"
 
 [libraries]
 spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
